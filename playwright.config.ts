@@ -53,9 +53,10 @@ export default defineConfig({
 
   /* Serve the previously built production artifact before starting the tests */
   webServer: {
-    command: `npm run preview -- --port ${port} --strictPort`,
+    command: `node ./node_modules/vite/bin/vite.js preview --port ${port} --strictPort`,
     url: baseURL,
     reuseExistingServer: false,
+    gracefulShutdown: { signal: 'SIGINT', timeout: 5000 },
     timeout: 120 * 1000,
   },
 });
